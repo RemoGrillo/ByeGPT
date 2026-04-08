@@ -1,0 +1,35 @@
+{
+  "manifest_version": 2,
+  "name": "ByeGPT",
+  "version": "1.0",
+  "description": "Export all your ChatGPT conversations (including Projects) to JSON, Markdown, or HTML.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "cookies",
+    "*://chatgpt.com/*",
+    "*://chat.openai.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "byegpt@dadabang",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "48": "icon.png",
+    "128": "icon128.png"
+  }
+}

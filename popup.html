@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      margin: 0;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #10a37f;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #10a37f;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #0d8c6d; }
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 20px;
+      color: #aaa;
+    }
+    #progress {
+      margin-top: 8px;
+      height: 4px;
+      background: #333;
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+    #progress-bar {
+      height: 100%;
+      background: #10a37f;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .option {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .option input[type="checkbox"] {
+      accent-color: #10a37f;
+    }
+  </style>
+</head>
+<body>
+  <h2>ByeGPT</h2>
+  <div class="option">
+    <input type="checkbox" id="singleFile" checked>
+    <label for="singleFile">Tutto in un unico file</label>
+  </div>
+  <div style="margin-bottom:12px; font-size:13px; color:#aaa;">Formato:</div>
+  <div class="option">
+    <input type="checkbox" id="formatJson" checked>
+    <label for="formatJson">JSON</label>
+  </div>
+  <div class="option">
+    <input type="checkbox" id="formatMd">
+    <label for="formatMd">Markdown</label>
+  </div>
+  <div class="option">
+    <input type="checkbox" id="formatHtml">
+    <label for="formatHtml">HTML</label>
+  </div>
+  <button id="exportBtn">Esporta tutte le chat</button>
+  <div id="progress"><div id="progress-bar"></div></div>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
